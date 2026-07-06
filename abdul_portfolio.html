@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abdul Rahman | Senior Technical Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --card: #1a2235;
+    --border: #1f2d45;
+    --accent: #0ea5e9;
+    --accent2: #38bdf8;
+    --accent-glow: rgba(14,165,233,0.15);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --faint: #334155;
+    --white: #ffffff;
+    --tag-bg: #0c2340;
+    --tag-text: #7dd3fc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(11,15,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 7rem 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(56,189,248,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 2px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--white);
+    max-width: 700px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 2.4rem;
+    line-height: 1.8;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.75rem 1.8rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.75rem 1.8rem;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.88rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.4rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 6rem;
+    border-top: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--white);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+  .section-desc {
+    color: var(--muted);
+    max-width: 580px;
+    font-size: 0.95rem;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    line-height: 1.9;
+  }
+  .about-text p strong { color: var(--text); }
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .highlight-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .highlight-icon {
+    width: 36px; height: 36px;
+    background: var(--accent-glow);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .highlight-card h4 {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+  .highlight-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* EXPERIENCE */
+  .timeline { display: flex; flex-direction: column; gap: 2rem; }
+  .timeline-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .timeline-item:hover { border-color: var(--accent); }
+  .timeline-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .timeline-role {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 0.2rem;
+  }
+  .timeline-period {
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--faint);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .timeline-product {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .timeline-bullets li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+    top: 0.25rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .project-icon {
+    width: 44px; height: 44px;
+    background: var(--accent-glow);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(14,165,233,0.2);
+  }
+  .project-card h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .project-card p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 1.2rem;
+  }
+  .project-metric {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .project-metric::before { content: '↑'; }
+
+  /* SKILLS */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem;
+  }
+  .skill-group-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.3rem 0.7rem;
+    border-radius: 5px;
+    letter-spacing: 0.02em;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .contact-row:hover { border-color: var(--accent); }
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--accent-glow);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .contact-value { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+  .contact-cta {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .contact-cta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .contact-cta p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.6rem;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.8rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer p { font-size: 0.8rem; color: var(--faint); }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .footer-name span { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero, section, footer { padding-left: 2rem; padding-right: 2rem; }
+    .hero { padding-top: 6rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Abdul<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">Senior Technical Writer</div>
+  <h1>Bridging <em>technical depth</em> with usability</h1>
+  <p class="hero-sub">I write documentation that makes complex SaaS products, APIs, and developer platforms easier to understand, adopt, and build on — clearly, accurately, and on schedule.</p>
+  <div class="hero-ctas">
+    <a href="#experience" class="btn-primary">View Experience</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div>
+      <div class="stat-num">2</div>
+      <div class="stat-label">Enterprise Companies</div>
+    </div>
+    <div>
+      <div class="stat-num">40%</div>
+      <div class="stat-label">Faster Review Cycles</div>
+    </div>
+    <div>
+      <div class="stat-num">60%</div>
+      <div class="stat-label">Content Reuse Gain</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Documentation that works as hard as you do</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I write documentation that makes complex products easier to understand and adopt. My work sits at the intersection of <strong>technical depth and plain-language clarity</strong> — I care just as much about whether something is useful as whether it's accurate.</p>
+      <p>I work closely with engineering and product teams throughout the development cycle, not just at the end of it. That means I'm in sprint planning, asking the right questions early, and making sure documentation keeps pace with what's being built.</p>
+      <p>Over the years I've covered a lot of ground — <strong>API docs, technical specs, user guides, developer portals, implementation guides</strong>, and customer-facing solution content. More recently I've been working on AI-assisted documentation workflows, which has pushed me to think differently about how developers and end users approach new technology.</p>
+      <p>At the core of it, I'm trying to close the gap between what a product can do and what users actually know how to do with it.</p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <div class="highlight-icon">📄</div>
+        <div>
+          <h4>API & Developer Documentation</h4>
+          <p>REST API references, SDK guides, OpenAPI specs, and developer portal content that developers actually want to read.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🏗️</div>
+        <div>
+          <h4>DITA XML & Structured Authoring</h4>
+          <p>End-to-end DITA implementation — topic architecture, content models, conrefs, keyrefs, and publishing pipelines.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🤖</div>
+        <div>
+          <h4>AI-Assisted Documentation Workflows</h4>
+          <p>Prompt engineering, AI review checklists, and repeatable workflows that cut review cycles without sacrificing quality.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">📊</div>
+        <div>
+          <h4>Agile Collaboration & DDLC</h4>
+          <p>Embedded in sprint ceremonies, release planning, and documentation lifecycle management aligned to SDLC.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Where I've worked</h2>
+  <p class="section-desc">Enterprise SaaS documentation across HP printer platforms, Android Auto SDK, and developer-facing API ecosystems.</p>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-header">
+        <div>
+          <div class="timeline-role">Senior Technical Writer</div>
+          <div class="timeline-company">Accenture</div>
+        </div>
+        <div class="timeline-period">Jan 2025 – Present · Bengaluru</div>
+      </div>
+      <div class="timeline-product">Product: HP Printer Application & Management Suite (Enterprise SaaS)</div>
+      <ul class="timeline-bullets">
+        <li>Manage end-to-end documentation lifecycle for HP's enterprise printer platform — API reference docs, release notes, and customer support content aligned to each sprint.</li>
+        <li>Author structured REST API documentation covering endpoint descriptions, authentication flows, request/response schemas, error codes, and integration examples using Postman and OpenAPI.</li>
+        <li>Develop customer-facing troubleshooting guides, how-to articles, and FAQ content that reduce Level-1 support ticket volume through better self-service resolution.</li>
+        <li>Implement AI-assisted workflows using ChatGPT and Gemini for content refinement, grammar validation, and style guide compliance — improving turnaround time noticeably.</li>
+        <li>Use DITA XML and MadCap Flare for structured topic authoring, content reuse (conrefs/keyrefs), version control, and multi-channel publishing (HTML, PDF, Knowledge Portal).</li>
+        <li>Collaborate with engineering, product, and QA teams in Agile ceremonies to keep documentation release-aligned and accurate.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-header">
+        <div>
+          <div class="timeline-role">Technical Writer</div>
+          <div class="timeline-company">Tata Consultancy Services</div>
+        </div>
+        <div class="timeline-period">Nov 2021 – Aug 2023 · Chennai</div>
+      </div>
+      <div class="timeline-product">Product: Android Auto Integration SDK & Platform (Automotive SaaS)</div>
+      <ul class="timeline-bullets">
+        <li>Developed comprehensive API developer documentation for Android Auto SDK — integration workflows, authentication, SDK methods, callback references, and code samples for third-party developers.</li>
+        <li>Created end-user and admin guides for Android Auto platform onboarding, backend configuration, and feature usage across automotive OEM partners.</li>
+        <li>Authored detailed release notes per SDK and platform version, documenting new features, breaking changes, deprecated APIs, and migration paths.</li>
+        <li>Built and maintained a knowledge base portal with FAQs, how-to guides, integration troubleshooting, and SDK error resolution content.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Key Projects</div>
+  <h2 class="section-title">Work that moved the needle</h2>
+  <p class="section-desc">Measurable documentation initiatives across AI workflows, developer portals, and structured content migration.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🤖</div>
+      <h3>AI-Assisted Documentation Optimization</h3>
+      <p>Designed and deployed AI-enabled documentation workflows integrating ChatGPT and Gemini for content drafting, grammar validation, terminology checks, and MSTP compliance. Established prompt libraries and review checklists enabling repeatable, auditable AI-assisted authoring across enterprise projects.</p>
+      <div class="project-metric">~40% reduction in review cycles</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">⚙️</div>
+      <h3>API Documentation & Developer Portal Standardization</h3>
+      <p>Architected standardized API documentation templates covering endpoint descriptions, request/response structures, authentication patterns, error code libraries, and troubleshooting runbooks — adopted across Android Auto and HP printer platform projects. Reduced engineering team dependency for API clarifications.</p>
+      <div class="project-metric">Improved developer onboarding experience</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🏗️</div>
+      <h3>DITA Modularization & CMS Governance</h3>
+      <p>Led structured content migration of legacy unstructured manuals (FrameMaker, Word) into modular DITA XML topic sets and reusable ditamaps. Implemented CMS governance practices in Windchill — version traceability, review workflows, access controls, and structured publishing pipelines for multi-team collaboration.</p>
+      <div class="project-metric">~60% improvement in content reuse</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Skills</div>
+  <h2 class="section-title">Tools & technologies</h2>
+  <p class="section-desc">A practical toolkit built across enterprise SaaS, automotive, and developer documentation environments.</p>
+  <div class="skills-layout">
+
+    <div class="skill-group">
+      <div class="skill-group-title">Documentation</div>
+      <div class="tags">
+        <span class="tag">API Documentation</span>
+        <span class="tag">User Guides</span>
+        <span class="tag">Admin Guides</span>
+        <span class="tag">SOPs</span>
+        <span class="tag">Release Notes</span>
+        <span class="tag">Troubleshooting Guides</span>
+        <span class="tag">Knowledge Base</span>
+        <span class="tag">Developer Portals</span>
+        <span class="tag">UI/UX Writing</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Structured Authoring</div>
+      <div class="tags">
+        <span class="tag">DITA XML</span>
+        <span class="tag">XSLT Scripting</span>
+        <span class="tag">DITA-OT</span>
+        <span class="tag">Markdown</span>
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">OpenAPI</span>
+        <span class="tag">XML Schema Design</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Authoring Tools</div>
+      <div class="tags">
+        <span class="tag">MadCap Flare</span>
+        <span class="tag">Adobe RoboHelp</span>
+        <span class="tag">Adobe FrameMaker</span>
+        <span class="tag">Oxygen XML</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">API & Dev Tools</div>
+      <div class="tags">
+        <span class="tag">Postman</span>
+        <span class="tag">REST API</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Git</span>
+        <span class="tag">Jira</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">CMS & Platforms</div>
+      <div class="tags">
+        <span class="tag">Confluence</span>
+        <span class="tag">SharePoint</span>
+        <span class="tag">GitHub Pages</span>
+        <span class="tag">Windchill</span>
+        <span class="tag">eLearning CMS</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">AI & Analytics</div>
+      <div class="tags">
+        <span class="tag">ChatGPT</span>
+        <span class="tag">Gemini</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Excel Analytics</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Standards & Process</div>
+      <div class="tags">
+        <span class="tag">MSTP</span>
+        <span class="tag">STE</span>
+        <span class="tag">DDLC</span>
+        <span class="tag">SDLC</span>
+        <span class="tag">Agile/Scrum</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Design Tools</div>
+      <div class="tags">
+        <span class="tag">Adobe Illustrator</span>
+        <span class="tag">Adobe Photoshop</span>
+        <span class="tag">IsoDraw</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let's work together</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a class="contact-row" href="tel:+919025139738">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 90251 39738</div>
+        </div>
+      </a>
+      <a class="contact-row" href="mailto:abdultechnicalwriter@gmail.com">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">abdultechnicalwriter@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-row" href="https://www.linkedin.com/in/abdul-rahman73025a420" target="_blank">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/abdul-rahman73025a420</div>
+        </div>
+      </a>
+      <div class="contact-row">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Bengaluru, India · Open to Relocation</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-cta">
+      <h3>Open to new opportunities</h3>
+      <p>I'm available for Senior Technical Writer roles across SaaS, developer tooling, and API documentation — including international opportunities. If you're working on something where clear, structured documentation matters, I'd like to hear about it.</p>
+      <a href="mailto:abdultechnicalwriter@gmail.com" class="btn-primary">Send a message →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Abdul <span>Rahman</span></div>
+  <p>Senior Technical Writer · Bengaluru, India</p>
+  <p>© 2025 · Built for portfolio use</p>
+</footer>
+
+</body>
+</html>
